@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open in Antigravity</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-main: #ffffff;
+      --bg-sidebar: #f4f4f5;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --border-main: #e4e4e7;
+      --brand-primary: #4f46e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-main: #09090b;
+        --bg-sidebar: #18181b;
+        --text-main: #f4f4f5;
+        --text-muted: #a1a1aa;
+        --border-main: #27272a;
+        --brand-primary: #818cf8;
+      }
+    }
+    body {
+      max-width: 680px;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--brand-primary);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <script type="module" src="https://esm.sh/@ghchinoy/open-in-antigravity"></script>
+</head>
+<body>
+  <main>
+    <open-in-antigravity id="launcher" confirm></open-in-antigravity>
+  </main>
+  <footer>
+    Powered by <a href="https://github.com/ghchinoy/open-in-antigravity">@ghchinoy/open-in-antigravity</a>
+  </footer>
+  <script>
+    const q = new URLSearchParams(window.location.search);
+    const el = document.getElementById('launcher');
+    const plugin = q.get('plugin');
+    const prompt = q.get('prompt');
+    const context = q.get('context');
+    const heading = q.get('heading');
+    const label = q.get('label');
+    const marketplace = q.get('marketplace');
+
+    if (plugin) {
+      el.setAttribute('mode', 'plugin');
+      el.setAttribute('plugin', plugin);
+      if (marketplace) el.setAttribute('marketplace', marketplace);
+    } else if (prompt) {
+      el.setAttribute('prompt', prompt);
+    } else {
+      el.setAttribute('prompt', 'Clone this repository and summarize how <open-in-antigravity> constructs antigravity:// deep links.');
+      if (!context) {
+        el.setAttribute('context-url', 'https://github.com/ghchinoy/open-in-antigravity');
+      }
+    }
+
+    if (context) el.setAttribute('context-url', context);
+    if (heading) el.setAttribute('heading', heading);
+    if (label) el.setAttribute('label', label);
+  </script>
+</body>
+</html>
