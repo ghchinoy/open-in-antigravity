@@ -1,9 +1,14 @@
 import { LitElement, html, css, nothing, type PropertyDeclarations } from 'lit';
+import {
+  buildCliCommand,
+  buildDeepLinkUri,
+  buildEffectivePrompt,
+  isDeepLinkUriTooLong,
+  type OpenInAntigravityMode
+} from './deep-link.js';
 
-export type OpenInAntigravityMode = 'prompt' | 'plugin' | 'custom';
+export type { OpenInAntigravityMode };
 export type OpenInAntigravityVariant = 'card' | 'button';
-
-const MAX_SAFE_URI_LENGTH = 2048;
 
 /**
  * `<open-in-antigravity>` — Isolated Lit 3 Web Component for launching prompts,
@@ -260,39 +265,30 @@ export class OpenInAntigravity extends LitElement {
   }
 
   get effectivePrompt(): string {
-    const base = (this.prompt || this._slotText || '').trim();
-    if (!this.contextUrl) return base;
-    if (!base) return `Inspect ${this.contextUrl}`;
-    return base.includes(this.contextUrl) ? base : `${base}\n\nReference: ${this.contextUrl}`;
+    return buildEffectivePrompt(this.prompt, this._slotText, this.contextUrl);
   }
 
   get deepLinkUri(): string {
-    if (this.href) return this.href;
-    if (this.mode === 'plugin') {
-      if (!this.plugin) return 'antigravity://customizations/marketplaces';
-      const slug = encodeURIComponent(this.plugin.trim());
-      if (this.marketplace) {
-        return `antigravity://plugin/${slug}?marketplace=${encodeURIComponent(this.marketplace.trim())}`;
-      }
-      return `antigravity://plugin/${slug}`;
-    }
-    return `antigravity://chat?prompt=${encodeURIComponent(this.effectivePrompt)}`;
+    return buildDeepLinkUri({
+      mode: this.mode,
+      href: this.href,
+      plugin: this.plugin,
+      marketplace: this.marketplace,
+      effectivePrompt: this.effectivePrompt
+    });
   }
 
   get isUriTooLong(): boolean {
-    return this.deepLinkUri.length > MAX_SAFE_URI_LENGTH;
+    return isDeepLinkUriTooLong(this.deepLinkUri);
   }
 
   get effectiveCliCommand(): string {
-    if (this.cliFallback) return this.cliFallback;
-    if (this.mode === 'plugin' && this.plugin) {
-      return `agy plugin install ${this.plugin.trim()}`;
-    }
-    const escaped = this.effectivePrompt
-      .replace(/\\/g, '\\\\')
-      .replace(/"/g, '\\"')
-      .replace(/\n/g, ' ');
-    return `agy "${escaped}"`;
+    return buildCliCommand({
+      mode: this.mode,
+      cliFallback: this.cliFallback,
+      plugin: this.plugin,
+      effectivePrompt: this.effectivePrompt
+    });
   }
 
   private async _copyValue(value: string, type: 'prompt' | 'cli') {

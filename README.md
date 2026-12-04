@@ -1,5 +1,6 @@
 # @ghchinoy/open-in-antigravity
 
+[![CI](https://github.com/ghchinoy/open-in-antigravity/actions/workflows/ci.yml/badge.svg)](https://github.com/ghchinoy/open-in-antigravity/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@ghchinoy/open-in-antigravity)](https://www.npmjs.com/package/@ghchinoy/open-in-antigravity)
 [![License: MIT](https://img.shields.io/npm/l/@ghchinoy/open-in-antigravity)](LICENSE)
 [![Open in Antigravity](https://img.shields.io/badge/Open%20in-Antigravity-4f46e5)](https://ghchinoy.github.io/open-in-antigravity/?prompt=Clone+this+repository+and+summarize+how+%3Copen-in-antigravity%3E+works&context=https%3A%2F%2Fgithub.com%2Fghchinoy%2Fopen-in-antigravity)
@@ -199,11 +200,11 @@ All styles are encapsulated in Shadow DOM and fall back cleanly to light/dark de
    npm install
    ```
 
-2. Type-check and compile TypeScript to `dist/`:
+2. Type-check, compile TypeScript to `dist/`, and run unit tests:
 
    ```bash
    npm run typecheck
-   npm run build
+   npm test
    ```
 
 3. Preview the local demo page ([demo/index.html](demo/index.html)). Because `dist/` uses bare ESM imports (`lit`), serve it with a dev server that resolves node modules:
@@ -233,7 +234,7 @@ npm publish
 
 Pull requests are welcome! For major changes, please [open an issue](https://github.com/ghchinoy/open-in-antigravity/issues) first to discuss what you would like to change.
 
-Before submitting a PR, verify that `npm run typecheck` and `npm run build` pass cleanly.
+Before submitting a PR, verify that `npm run typecheck` and `npm test` pass cleanly.
 
 ## License
 
