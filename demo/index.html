@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ghchinoy/open-in-antigravity Demo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-main: #ffffff;
+      --bg-sidebar: #f4f4f5;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --border-main: #e4e4e7;
+      --brand-primary: #4f46e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-main: #09090b;
+        --bg-sidebar: #18181b;
+        --text-main: #f4f4f5;
+        --text-muted: #a1a1aa;
+        --border-main: #27272a;
+        --brand-primary: #818cf8;
+      }
+    }
+    body {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+  </style>
+  <script type="module" src="../dist/index.js"></script>
+</head>
+<body>
+  <h1>&lt;open-in-antigravity&gt; Demo</h1>
+
+  <h2>1. Prompt Card (with Confirm Gate)</h2>
+  <open-in-antigravity
+    heading="Bootstrap a Repo in Antigravity"
+    label="Open in Antigravity"
+    context-url="https://github.com/ghchinoy/open-in-antigravity"
+    confirm
+  >
+    Clone this repository, inspect src/open-in-antigravity.ts, and summarize how the deep link is constructed.
+  </open-in-antigravity>
+
+  <h2>2. Marketplace Plugin Card</h2>
+  <open-in-antigravity
+    mode="plugin"
+    plugin="chrome-devtools-plugin"
+    label="Open Chrome DevTools Plugin"
+  ></open-in-antigravity>
+
+  <h2>3. Compact Button Variant</h2>
+  <open-in-antigravity
+    variant="button"
+    label="Quick Launch in Antigravity"
+    prompt="Help me write unit tests for my Lit web component."
+  ></open-in-antigravity>
+</body>
+</html>

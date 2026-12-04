@@ -1,0 +1,55 @@
+{
+  "name": "@ghchinoy/open-in-antigravity",
+  "version": "0.1.0",
+  "description": "Isolated Lit 3 Web Component for deep-linking prompts, plugins, and skills into Google Antigravity via antigravity://",
+  "license": "MIT",
+  "author": "G. Hussain Chinoy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ghchinoy/open-in-antigravity.git"
+  },
+  "homepage": "https://github.com/ghchinoy/open-in-antigravity#readme",
+  "bugs": {
+    "url": "https://github.com/ghchinoy/open-in-antigravity/issues"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "lit",
+    "web-components",
+    "custom-elements",
+    "deep-link"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "lit": "^3.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
