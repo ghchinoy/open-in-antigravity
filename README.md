@@ -6,6 +6,9 @@
 
 An isolated [Lit 3](https://lit.dev) Web Component (`<open-in-antigravity>`) for deep-linking pre-filled prompts, Marketplace plugins, and skills directly into **Google Antigravity** from static blogs, documentation sites, and web apps.
 
+> [!NOTE]
+> **Disclaimer:** This is an independent, community-maintained project. It is not affiliated with, endorsed by, or an official project of Google.
+
 ## Table of Contents
 
 - [Installation](#installation)
