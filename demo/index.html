@@ -27,18 +27,26 @@
     body {
       max-width: 720px;
       margin: 2rem auto;
-      padding: 0 1.25rem;
+      padding: 0 1.25rem 4rem;
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg-main);
       color: var(--text-main);
+    }
+    p.hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
   </style>
   <script type="module" src="../dist/index.js"></script>
 </head>
 <body>
   <h1>&lt;open-in-antigravity&gt; Demo</h1>
+  <p class="hint">
+    Switch between <strong>Antigravity app</strong> and <strong>Web app</strong> in any split menu — all
+    <code>surface="auto"</code> cards stay synchronized across the page and remember your preference per device class.
+  </p>
 
-  <h2>1. Prompt Card (with Confirm Gate)</h2>
+  <h2>1. Prompt Card (Split Menu + Confirm Gate)</h2>
   <open-in-antigravity
     heading="Bootstrap a Repo in Antigravity"
     label="Open in Antigravity"
@@ -48,14 +56,22 @@
     Clone this repository, inspect src/open-in-antigravity.ts, and summarize how the deep link is constructed.
   </open-in-antigravity>
 
-  <h2>2. Marketplace Plugin Card</h2>
+  <h2>2. Direct Launch Prompt Card (1.5s Fallback Detection + <code>prompt-path="open"</code>)</h2>
+  <open-in-antigravity
+    heading="Direct Launch (/open)"
+    prompt-path="open"
+  >
+    /swarm Run npm test and summarize the coverage across deep-link and launch-detector helpers.
+  </open-in-antigravity>
+
+  <h2>3. Marketplace Plugin Card (Desktop-only, no split menu)</h2>
   <open-in-antigravity
     mode="plugin"
     plugin="chrome-devtools-plugin"
     label="Open Chrome DevTools Plugin"
   ></open-in-antigravity>
 
-  <h2>3. Compact Button Variant</h2>
+  <h2>4. Compact Split Button Variant</h2>
   <open-in-antigravity
     variant="button"
     label="Quick Launch in Antigravity"

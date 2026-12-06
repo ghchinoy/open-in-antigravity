@@ -152,10 +152,13 @@ Visitors who click the badge land on the `<open-in-antigravity>` card with the p
 
 ## Features
 
-- **Zero-backend handoff:** Uses Antigravity's stateless `antigravity://chat?prompt=...` and `antigravity://plugin/<name>` URI schemes.
-- **Optional confirmation gate (`confirm`):** Shows the exact deep-link URI inline before launching the desktop client.
-- **Graceful fallback for non-users:** Includes one-click **Copy prompt**, an expandable **CLI / Not installed?** drawer with a copyable `agy` command, and a download link.
-- **OS URI length guard:** Automatically detects encoded URIs exceeding 2,048 characters and falls back to clipboard copy + CLI.
+- **Zero-backend handoff (Desktop + Web):** Launches prompts into the desktop app (`antigravity://chat?prompt=...` or `antigravity://open?prompt=...`) or the Antigravity Web app (`https://antigravity.google.com/remote?q=...`), plus Marketplace plugins (`antigravity://plugin/<name>`).
+- **Split menu with device-aware defaults & cross-card sync:** Prompt cards render a split menu to switch between **Antigravity app** and **Web app** (plus **Download Antigravity**). Automatically defaults to **Web app** on touch/mobile (`pointer: coarse`), saves the preference per device class in `localStorage`, and syncs every `surface="auto"` card on the page.
+- **Active 1.5s launch-failure detection:** Watches `blur`, `pagehide`, and `visibilitychange` after launching a desktop URI. If the app doesn't take focus within 1.5s, surfaces an accessible `Didn't open? · Open in Web · Retry` status bar, morphs the CTA to **Download Antigravity** (auto-resetting after 8s), and opens the CLI fallback drawer in card mode.
+- **Real `<a href>` link semantics:** Supports native right-click copy, hover URL previews, and Cmd/Ctrl/middle-click behavior.
+- **Optional confirmation gate (`confirm`):** Shows the exact deep-link or Web URI inline before launching.
+- **Graceful fallback for non-users:** Includes one-click **Copy prompt**, an expandable **CLI / Not installed?** drawer with a copyable `agy` command, a Web app link, and a download link.
+- **OS URI length guard:** Automatically detects encoded `antigravity://` URIs exceeding 2,048 characters and falls back to clipboard copy, CLI, or switching to the Web app.
 - **Shadow DOM + CSS token theming:** Inherits light/dark colors from `--ag-*`, standard site tokens (`--bg-sidebar`, `--text-main`, `--brand-primary`), or [`@ghchinoy/lustrous-lit`](https://www.npmjs.com/package/@ghchinoy/lustrous-lit) (`--lustrous-*`).
 
 ## Configuration
@@ -166,7 +169,11 @@ Visitors who click the badge land on the `<open-in-antigravity>` card with the p
 | :--- | :--- | :--- | :--- |
 | `mode` | `"prompt" \| "plugin" \| "custom"` | `"prompt"` | Deep-link mode (`antigravity://chat?prompt=...`, `antigravity://plugin/...`, or explicit `href`). |
 | `variant` | `"card" \| "button"` | `"card"` | Full editorial prompt card or compact inline button. |
-| `label` | `string` | `"Open in Antigravity"` | Primary CTA button label. |
+| `surface` | `"auto" \| "app" \| "web"` | `"auto"` | Target launch surface in `prompt` mode (`auto` picks Desktop on desktop, Web on coarse-pointer/mobile, and syncs via `localStorage`). |
+| `no-web` | `boolean` | `false` | Disables the Web app split menu and renders a single desktop-only CTA. |
+| `prompt-path` | `"chat" \| "open"` | `"chat"` | Desktop URI path for `prompt` mode (`"chat"` focuses the prompt in the foreground window; `"open"` matches `antigravity.google` docs). |
+| `label` | `string` | `"Open in Antigravity"` | Primary CTA label when launching the desktop app. |
+| `web-label` | `string` | `"Open in Web"` | Primary CTA label when launching the Antigravity Web app. |
 | `heading` | `string` | `"Try in Antigravity"` | Header label for `card` variant (defaults to `"Antigravity Plugin"` when `mode="plugin"`). |
 | `prompt` | `string` | `""` | Prompt text (if omitted, reads trimmed text content of the default slot). |
 | `context-url` | `string` | `""` | Optional public repo/doc URL displayed in the header and appended to the prompt. |
@@ -175,6 +182,16 @@ Visitors who click the badge land on the `<open-in-antigravity>` card with the p
 | `href` | `string` | `""` | Explicit `antigravity://` URI override. |
 | `cli-fallback` | `string` | `""` | Custom `agy ...` CLI command for the fallback drawer. |
 | `confirm` | `boolean` | `false` | Displays an inline confirmation step with the exact URI before launching. |
+
+### Custom Events
+
+All events bubble and cross Shadow DOM (`bubbles: true`, `composed: true`):
+
+| Event | Detail | When Fired |
+| :--- | :--- | :--- |
+| `oia-surface-change` | `{ surface: "app" \| "web" }` | User switches launch surface in the split menu. |
+| `oia-launch-opened` | `{ uri: string }` | Desktop protocol launch succeeded (window blurred or hid within 1.5s). |
+| `oia-launch-fallback` | `{ uri: string }` | Desktop app did not take focus within 1.5s; fallback UI activated. |
 
 ### CSS Custom Properties
 

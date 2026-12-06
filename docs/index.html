@@ -63,6 +63,8 @@
     const heading = q.get('heading');
     const label = q.get('label');
     const marketplace = q.get('marketplace');
+    const surface = q.get('surface');
+    const promptPath = q.get('prompt_path');
 
     if (plugin) {
       el.setAttribute('mode', 'plugin');
@@ -80,6 +82,12 @@
     if (context) el.setAttribute('context-url', context);
     if (heading) el.setAttribute('heading', heading);
     if (label) el.setAttribute('label', label);
+    if (surface === 'app' || surface === 'web' || surface === 'auto') {
+      el.setAttribute('surface', surface);
+    }
+    if (promptPath === 'open' || promptPath === 'chat') {
+      el.setAttribute('prompt-path', promptPath);
+    }
   </script>
 </body>
 </html>
