@@ -1,6 +1,6 @@
 {
   "name": "@ghchinoy/open-in-antigravity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Isolated Lit 3 Web Component for deep-linking prompts, plugins, and skills into Google Antigravity via antigravity://",
   "license": "MIT",
   "author": "G. Hussain Chinoy",
