@@ -60,7 +60,7 @@ Then render `<open-in-antigravity>` with your prompt text in the default slot:
 </open-in-antigravity>
 ```
 
-This renders a self-contained prompt card with a one-click `antigravity://chat?prompt=...` launcher, an inline confirmation step (`confirm`), a **Copy prompt** button, and a fallback drawer with an `agy` CLI command.
+This renders a self-contained prompt card with a Desktop/Web split launcher (`antigravity://chat?prompt=...` and `https://antigravity.google.com/remote?q=...`), an inline confirmation step (`confirm`), a **Copy prompt** button, 1.5s desktop launch-failure detection, and a fallback drawer with an `agy` CLI command.
 
 ### Marketplace Plugin
 
@@ -106,7 +106,7 @@ GitHub's Markdown sanitizer strips `<script>` tags, custom elements, and `antigr
 
 ### Option A: Use the hosted launcher directly
 
-Drop a [Shields.io](https://shields.io/) badge into your `README.md` pointing at `https://ghchinoy.github.io/open-in-antigravity/` with `?prompt=`, `?context=`, or `?plugin=` query parameters:
+Drop a [Shields.io](https://shields.io/) badge into your `README.md` pointing at `https://ghchinoy.github.io/open-in-antigravity/` with `?prompt=`, `?context=`, `?plugin=`, `?surface=app|web`, or `?prompt_path=chat|open` query parameters:
 
 ```markdown
 [![Open in Antigravity](https://img.shields.io/badge/Open%20in-Antigravity-4f46e5)](https://ghchinoy.github.io/open-in-antigravity/?prompt=Clone+this+repo+and+summarize+the+architecture&context=https%3A%2F%2Fgithub.com%2Fyour-org%2Fyour-repo)
@@ -245,8 +245,8 @@ npm publish
 
 ## Troubleshooting
 
-- **Prompt switches to "Copy Prompt Instead":** Encoded `antigravity://` URIs longer than 2,048 characters can be truncated by macOS/Windows URI handlers. The component detects this automatically, copies the prompt to the clipboard, and opens the `agy` CLI fallback drawer. Shorten the prompt or pass a `context-url` pointing to a doc or repo instead.
-- **Nothing happens when clicking "Open in Antigravity":** The `antigravity://` URI scheme requires the Google Antigravity desktop app to be installed. Visitors without the desktop app can expand the **CLI / Not installed?** drawer for a copyable `agy` command and download link.
+- **Prompt switches to "Copy Prompt Instead":** Encoded `antigravity://` URIs longer than 2,048 characters can be truncated by macOS/Windows URI handlers. The component detects this automatically, copies the prompt to the clipboard, and opens the `agy` CLI fallback drawer. You can also switch to **Web app** via the split menu, shorten the prompt, or pass a `context-url` pointing to a doc or repo instead.
+- **Desktop app doesn't open when clicking "Open in Antigravity":** The `antigravity://` URI scheme requires the Google Antigravity desktop app. If the app doesn't take focus within 1.5s, the component automatically shows a **Didn't open? · Open in Web · Retry** status bar, switches the primary CTA to **Download Antigravity** (resetting after 8s), and opens the **CLI / Not installed?** drawer in card mode.
 - **Colors don't match my dark theme:** Set the `--ag-*` tokens on `open-in-antigravity` inside your `@media (prefers-color-scheme: dark)` or theme selector (see [demo/index.html](demo/index.html) for a working light/dark example).
 
 ## Contributing
